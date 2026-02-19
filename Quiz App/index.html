@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Dark Mode Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <span class="sun">☀️</span>
+            <span class="moon">🌙</span>
+        </button>
+
+        <!-- Quiz Card -->
+        <div class="quiz-card" id="quizCard">
+            <!-- Header -->
+            <div class="quiz-header">
+                <h1>Quiz Challenge</h1>
+                <div class="timer-display" id="timer">⏱️ 2:00</div>
+            </div>
+
+            <div class="quiz-content">
+                <!-- Question Navigator Sidebar -->
+                <div class="question-navigator">
+                    <div class="section-nav">
+                        <h3>Programming</h3>
+                        <div class="nav-boxes" id="programmingNav"></div>
+                    </div>
+                    <div class="section-nav">
+                        <h3>Verbal</h3>
+                        <div class="nav-boxes" id="verbalNav"></div>
+                    </div>
+                    <div class="section-nav">
+                        <h3>GK</h3>
+                        <div class="nav-boxes" id="gkNav"></div>
+                    </div>
+                </div>
+
+                <!-- Question Section -->
+                <div class="question-area">
+                    <div class="time-up-message hidden" id="timeUpMessage">⏰ Time's Up!</div>
+                    <div class="question-info">
+                        <span class="question-counter" id="questionCounter">Question 1 of 15</span>
+                        <span class="section-badge" id="sectionBadge">Programming</span>
+                    </div>
+                    <h2 class="question" id="question">Loading question...</h2>
+                    <div class="options" id="options"></div>
+                    
+                    <!-- Navigation -->
+                    <div class="quiz-footer">
+                        <button class="btn btn-secondary" id="prevBtn">Previous</button>
+                        <button class="btn btn-primary" id="nextBtn">Next</button>
+                        <button class="btn btn-submit" id="submitBtn">Submit Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card hidden" id="resultCard">
+            <div class="result-animation">
+                <div class="trophy">🏆</div>
+            </div>
+            <h1>Quiz Completed!</h1>
+            <div class="score-display">
+                <div class="score-circle">
+                    <span class="score-text" id="scoreText">0/15</span>
+                </div>
+            </div>
+            
+            <!-- Overall Results -->
+            <div class="result-details">
+                <div class="result-item correct">
+                    <span class="icon">✓</span>
+                    <span>Correct: <strong id="correctCount">0</strong></span>
+                </div>
+                <div class="result-item incorrect">
+                    <span class="icon">✗</span>
+                    <span>Incorrect: <strong id="incorrectCount">0</strong></span>
+                </div>
+                <div class="result-item percentage">
+                    <span class="icon">📊</span>
+                    <span>Overall Score: <strong id="percentage">0%</strong></span>
+                </div>
+            </div>
+            
+            <!-- Section-wise Results -->
+            <div class="section-results">
+                <h2>Section-wise Performance</h2>
+                <div class="section-result-item programming">
+                    <h3>💻 Programming</h3>
+                    <div class="section-stats">
+                        <span>Correct: <strong id="progCorrect">0</strong></span>
+                        <span>Wrong: <strong id="progWrong">0</strong></span>
+                        <span>Score: <strong id="progScore">0%</strong></span>
+                    </div>
+                </div>
+                <div class="section-result-item verbal">
+                    <h3>📝 Verbal</h3>
+                    <div class="section-stats">
+                        <span>Correct: <strong id="verbalCorrect">0</strong></span>
+                        <span>Wrong: <strong id="verbalWrong">0</strong></span>
+                        <span>Score: <strong id="verbalScore">0%</strong></span>
+                    </div>
+                </div>
+                <div class="section-result-item gk">
+                    <h3>🌍 General Knowledge</h3>
+                    <div class="section-stats">
+                        <span>Correct: <strong id="gkCorrect">0</strong></span>
+                        <span>Wrong: <strong id="gkWrong">0</strong></span>
+                        <span>Score: <strong id="gkScore">0%</strong></span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-restart" id="restartBtn">Restart Quiz</button>
+            <button class="btn btn-answers" id="showAnswersBtn">Show Answers</button>
+            <button class="btn btn-leaderboard" id="showLeaderboardBtn">View Leaderboard</button>
+        </div>
+
+        <!-- Leaderboard Card -->
+        <div class="leaderboard-card hidden" id="leaderboardCard">
+            <div class="leaderboard-header">
+                <h1>🏆 Leaderboard</h1>
+                <button class="btn btn-back" id="backFromLeaderboardBtn">Back to Results</button>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList"></div>
+        </div>
+
+        <!-- Answers Review Card -->
+        <div class="answers-card hidden" id="answersCard">
+            <div class="answers-header">
+                <h1>📝 Answer Review</h1>
+                <button class="btn btn-back" id="backToResultsBtn">Back to Results</button>
+            </div>
+            <div class="answers-list" id="answersList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
